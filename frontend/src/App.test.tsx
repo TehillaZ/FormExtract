@@ -159,4 +159,26 @@ describe('App: roles', () => {
     expect(await screen.findByLabelText('סיסמה')).toBeInTheDocument()
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument()
   })
+
+  it('the demo opens without a password, says the forms are made up, and has no upload or developer screens', async () => {
+    const api = installFakeApi([makeRecord('a')])
+    api.role = null
+    renderWithClient(<App />)
+    const user = userEvent.setup()
+    await user.click(await screen.findByRole('button', { name: 'כניסה להדגמה' }))
+    expect(await screen.findByRole('note')).toHaveTextContent('הטפסים בדויים')
+    expect(api.called('POST', '/auth/demo')).toHaveLength(1)
+    for (const name of ['טבלה', 'טופס', 'רשומות']) expect(tab(name)).toBeInTheDocument()
+    for (const name of ['העלאה', 'דוח דיוק', 'טעויות חוזרות']) expect(tab(name)).not.toBeInTheDocument()
+  })
+
+  it('returns to the login screen when the server no longer knows the session', async () => {
+    const api = installFakeApi([makeRecord('a')])
+    api.role = 'demo'
+    const { client } = renderWithClient(<App />)
+    await screen.findByRole('note')
+    api.role = null
+    await client.invalidateQueries({ queryKey: ['records'] })
+    expect(await screen.findByRole('button', { name: 'כניסה להדגמה' })).toBeInTheDocument()
+  })
 })

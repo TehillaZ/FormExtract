@@ -132,8 +132,12 @@ Open **http://localhost:8000**. `-Seed` loads 44 sample forms from **saved model
 
 `Dockerfile` builds the interface and the API into one image; `render.yaml` describes one web service and one Postgres database (Render: **New > Blueprint**). Set `GEMINI_API_KEY` (and optionally `GROQ_API_KEY`); the two passwords can be generated.
 
+**Demo entry.** "כניסה להדגמה" on the login screen needs no password. Each visitor gets a private, temporary database with 8 made-up forms (`data/demo`, drawn by `generator/make_demo_forms.py`). The readings were prepared in advance, so no model is called; the confidence of every field is decided by the real rules. Uploading and the developer screens are closed there.
+
+**Database.** `DATABASE_URL` also accepts SQLite (`sqlite:////app/data/formextract.db`), which is what the live demo uses.
+
 > [!WARNING]
-> On Render's free plan, **uploaded images do not survive a restart or deploy** (records stay in the database), the service sleeps when idle, and a page being read during a restart stays "בעיבוד".
+> On Render's free plan, **uploaded images do not survive a restart or deploy** (records stay only when the database is PostgreSQL; the live demo's SQLite file is erased too), the service sleeps when idle, and a page being read during a restart stays "בעיבוד".
 
 ## ⚠️ Known limitations
 

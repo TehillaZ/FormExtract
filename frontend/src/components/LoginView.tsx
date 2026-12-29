@@ -1,9 +1,10 @@
 import { type FormEvent, useState } from 'react'
-import { useLogin } from '../api/hooks'
+import { useDemoLogin, useLogin } from '../api/hooks'
 
 export function LoginView() {
   const [password, setPassword] = useState('')
   const login = useLogin()
+  const demo = useDemoLogin()
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -25,6 +26,14 @@ export function LoginView() {
           כניסה
         </button>
       </form>
+      <div className="mt-4 flex flex-col gap-2 rounded-2xl border border-line bg-surface p-6 text-center">
+        <button type="button" onClick={() => demo.mutate()} disabled={demo.isPending}
+          className="rounded-lg border-[1.5px] border-accent bg-surface px-4 py-2 text-sm font-semibold text-accent disabled:opacity-50">
+          {demo.isPending ? 'פותח הדגמה…' : 'כניסה להדגמה'}
+        </button>
+        <div className="text-xs text-sub">בלי סיסמה, עם טפסים לדוגמה. כל הפרטים בדויים.</div>
+        {demo.error && <div role="alert" className="text-sm text-warn-ink">ההדגמה לא נפתחה. אפשר לנסות שוב בעוד רגע.</div>}
+      </div>
     </div>
   )
 }

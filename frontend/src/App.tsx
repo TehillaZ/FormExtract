@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useActivePages, useLogout, useRecords, useSession } from './api/hooks'
+import { useActivePages, useEndedSession, useLogout, useRecords, useSession } from './api/hooks'
 import type { Role } from './api/types'
 import { AccuracyView } from './components/AccuracyView'
 import { CorrectionsView } from './components/CorrectionsView'
@@ -14,8 +14,8 @@ import { flaggedCount } from './lib/fields'
 type View = 'upload' | 'table' | 'form' | 'records' | 'accuracy' | 'corrections'
 
 /** What each role may open. A developer also sees the user's screens. */
-const TABS: { id: View; label: string; developerOnly?: boolean }[] = [
-  { id: 'upload', label: 'העלאה' }, { id: 'table', label: 'טבלה' }, { id: 'form', label: 'טופס' }, { id: 'records', label: 'רשומות' },
+const TABS: { id: View; label: string; developerOnly?: boolean; notInDemo?: boolean }[] = [
+  { id: 'upload', label: 'העלאה', notInDemo: true }, { id: 'table', label: 'טבלה' }, { id: 'form', label: 'טופס' }, { id: 'records', label: 'רשומות' },
   { id: 'accuracy', label: 'דוח דיוק', developerOnly: true }, { id: 'corrections', label: 'טעויות חוזרות', developerOnly: true },
 ]
 
@@ -37,6 +37,7 @@ function Workspace({ role }: { role: Role }) {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const { data: records = [], isLoading, error } = useRecords()
   const { data: unread = [] } = useActivePages()
+  useEndedSession(error)
 
   const open = (id: string) => { setSelectedId(id); setView('form') }
   const pending = records.filter((r) => r.status === 'pending')
@@ -47,7 +48,7 @@ function Workspace({ role }: { role: Role }) {
       <header className="flex h-14 shrink-0 items-center justify-between border-b border-edge bg-surface px-6">
         <div className="flex items-center gap-5">
           <div className="text-[19px] font-bold text-accent">חילוץ טפסי התחייבות</div>
-          <Tabs<View> value={view} onChange={setView} items={TABS.filter((t) => role === 'developer' || !t.developerOnly)} />
+          <Tabs<View> value={view} onChange={setView} items={TABS.filter((t) => (role === 'developer' || !t.developerOnly) && !(role === 'demo' && t.notInDemo))} />
         </div>
         <div className="flex items-center gap-4 text-sm text-sub">
           <span>{records.length} טפסים · {pending.length} ממתינים · {flagged} שדות לבדיקה</span>
@@ -56,6 +57,11 @@ function Workspace({ role }: { role: Role }) {
           </button>
         </div>
       </header>
+      {role === 'demo' && (
+        <div role="note" className="shrink-0 border-b border-edge bg-accent-soft px-6 py-2 text-sm text-accent">
+          מצב הדגמה: הטפסים בדויים והקריאה שלהם הוכנה מראש. אפשר לתקן, לאשר ולייצא, והשינויים נשארים רק אצלך.
+        </div>
+      )}
 
       <main className="flex min-h-0 flex-1 flex-col">
         {view === 'accuracy' ? (

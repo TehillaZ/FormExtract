@@ -164,6 +164,26 @@ export function useLogin() {
   })
 }
 
+/** Enter without a password: the server opens a private copy of the made-up demo forms. */
+export function useDemoLogin() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: () => api<{ role: Role }>('/auth/demo', { method: 'POST' }),
+    onSuccess: ({ role }) => qc.setQueryData(['session'], role),
+  })
+}
+
+/** Back to the login screen when the server no longer knows this session (a demo ends when the server restarts). */
+export function useEndedSession(error: unknown) {
+  const qc = useQueryClient()
+  const ended = error instanceof ApiError && error.status === 401
+  useEffect(() => {
+    if (!ended) return
+    qc.removeQueries({ predicate: (q) => q.queryKey[0] !== 'session' })
+    qc.setQueryData(['session'], null)
+  }, [ended, qc])
+}
+
 export function useLogout() {
   const qc = useQueryClient()
   return useMutation({

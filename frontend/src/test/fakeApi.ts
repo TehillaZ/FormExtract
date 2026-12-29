@@ -90,7 +90,7 @@ export function installFakeApi(initial: CommitmentRecord[] = []): FakeApi {
     const body = typeof init?.body === 'string' ? JSON.parse(init.body) : init?.body
     api.calls.push({ method, path, body })
 
-    if (method === 'GET' && path.startsWith('/records?')) return listRecords(api.records, new URL(path, 'http://x').searchParams)
+    if (method === 'GET' && path.startsWith('/records?')) return !api.role ? json({ detail: 'יש להתחבר' }, 401) : listRecords(api.records, new URL(path, 'http://x').searchParams)
     if (method === 'GET' && path === '/auth/me') return api.role ? json({ role: api.role }) : json({ detail: 'יש להתחבר' }, 401)
     if (method === 'POST' && path === '/auth/login') {
       const role = api.passwords[(body as { password: string }).password]
@@ -98,6 +98,7 @@ export function installFakeApi(initial: CommitmentRecord[] = []): FakeApi {
       api.role = role
       return json({ role })
     }
+    if (method === 'POST' && path === '/auth/demo') { api.role = 'demo'; return json({ role: 'demo' }) }
     if (method === 'POST' && path === '/auth/logout') { api.role = null; return new Response(null, { status: 204 }) }
     if (method === 'GET' && path === '/senders') return json(api.senders)
     if (method === 'GET' && path === '/evaluation') return json(api.evaluation)

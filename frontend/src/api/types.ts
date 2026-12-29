@@ -122,4 +122,4 @@ export interface CorrectionGroup {
   last_at: string
 }
 
-export type Role = 'user' | 'developer'
+export type Role = 'user' | 'developer' | 'demo'

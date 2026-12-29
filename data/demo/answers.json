@@ -1,0 +1,495 @@
+[
+ {
+  "image": "demo-01.png",
+  "barcodes": [
+   "450101",
+   "710000011"
+  ],
+  "raw": {
+   "template": "demo_commitment",
+   "first_name": {
+    "value": "דנה",
+    "source": "printed",
+    "highlighted": false
+   },
+   "last_name": {
+    "value": "כהן",
+    "source": "printed",
+    "highlighted": false
+   },
+   "id_numbers": [
+    {
+     "value": "000000018",
+     "source": "printed",
+     "highlighted": true
+    }
+   ],
+   "central_numbers": [
+    {
+     "value": "450101",
+     "source": "printed",
+     "highlighted": false
+    }
+   ],
+   "received_date": {
+    "value": "02/06/2026",
+    "source": "printed",
+    "highlighted": false
+   },
+   "stamp_date": {
+    "value": "02/06/2026",
+    "source": "stamp",
+    "highlighted": false
+   },
+   "sender": {
+    "value": "שיבא",
+    "source": "printed",
+    "highlighted": false
+   },
+   "other_senders": [
+    {
+     "value": "מאוחדת",
+     "source": "printed",
+     "highlighted": false
+    }
+   ],
+   "commitment_numbers": [
+    {
+     "value": "710000011",
+     "source": "printed",
+     "highlighted": true
+    }
+   ]
+  },
+  "corrected_sender": "מאוחדת"
+ },
+ {
+  "image": "demo-02.png",
+  "barcodes": [
+   "450102",
+   "710000029"
+  ],
+  "raw": {
+   "template": "demo_commitment",
+   "first_name": {
+    "value": "יעל",
+    "source": "printed",
+    "highlighted": false
+   },
+   "last_name": {
+    "value": "אברהם",
+    "source": "printed",
+    "highlighted": false
+   },
+   "id_numbers": [
+    {
+     "value": "000000026",
+     "source": "printed",
+     "highlighted": true
+    }
+   ],
+   "central_numbers": [
+    {
+     "value": "450102",
+     "source": "printed",
+     "highlighted": false
+    }
+   ],
+   "received_date": {
+    "value": "04/06/2026",
+    "source": "printed",
+    "highlighted": false
+   },
+   "stamp_date": {
+    "value": "04/06/2026",
+    "source": "stamp",
+    "highlighted": false
+   },
+   "sender": {
+    "value": "שיבא",
+    "source": "printed",
+    "highlighted": false
+   },
+   "other_senders": [
+    {
+     "value": "מאוחדת",
+     "source": "printed",
+     "highlighted": false
+    }
+   ],
+   "commitment_numbers": [
+    {
+     "value": "710000029",
+     "source": "printed",
+     "highlighted": true
+    }
+   ]
+  },
+  "corrected_sender": "מאוחדת"
+ },
+ {
+  "image": "demo-03.png",
+  "barcodes": [
+   "450103",
+   "710000037"
+  ],
+  "raw": {
+   "template": "demo_commitment",
+   "first_name": {
+    "value": "דוד",
+    "source": "printed",
+    "highlighted": false
+   },
+   "last_name": {
+    "value": "מזרחי",
+    "source": "printed",
+    "highlighted": false
+   },
+   "id_numbers": [
+    {
+     "value": "000000034",
+     "source": "printed",
+     "highlighted": true
+    }
+   ],
+   "central_numbers": [
+    {
+     "value": "450103",
+     "source": "printed",
+     "highlighted": false
+    }
+   ],
+   "received_date": {
+    "value": "09/06/2026",
+    "source": "printed",
+    "highlighted": false
+   },
+   "stamp_date": {
+    "value": "09/06/2026",
+    "source": "stamp",
+    "highlighted": false
+   },
+   "sender": {
+    "value": "שיבא",
+    "source": "printed",
+    "highlighted": false
+   },
+   "other_senders": [
+    {
+     "value": "מאוחדת",
+     "source": "printed",
+     "highlighted": false
+    }
+   ],
+   "commitment_numbers": [
+    {
+     "value": "710000037",
+     "source": "printed",
+     "highlighted": true
+    }
+   ]
+  },
+  "corrected_sender": "מאוחדת"
+ },
+ {
+  "image": "demo-04.png",
+  "barcodes": [
+   "450104",
+   "710000045"
+  ],
+  "raw": {
+   "template": "demo_commitment",
+   "first_name": {
+    "value": "רונית",
+    "source": "printed",
+    "highlighted": false
+   },
+   "last_name": {
+    "value": "שמעוני",
+    "source": "printed",
+    "highlighted": false
+   },
+   "id_numbers": [
+    {
+     "value": "000000042",
+     "source": "printed",
+     "highlighted": true
+    }
+   ],
+   "central_numbers": [
+    {
+     "value": "450104",
+     "source": "printed",
+     "highlighted": false
+    }
+   ],
+   "received_date": {
+    "value": "14/06/2026",
+    "source": "printed",
+    "highlighted": false
+   },
+   "stamp_date": {
+    "value": "14/06/2026",
+    "source": "stamp",
+    "highlighted": false
+   },
+   "sender": {
+    "value": "שיבא",
+    "source": "printed",
+    "highlighted": false
+   },
+   "other_senders": [
+    {
+     "value": "מאוחדת",
+     "source": "printed",
+     "highlighted": false
+    }
+   ],
+   "commitment_numbers": [
+    {
+     "value": "710000045",
+     "source": "printed",
+     "highlighted": true
+    }
+   ]
+  },
+  "corrected_sender": null
+ },
+ {
+  "image": "demo-05.png",
+  "barcodes": [
+   "450105",
+   "720000019"
+  ],
+  "raw": {
+   "template": "demo_commitment",
+   "first_name": {
+    "value": "אורי",
+    "source": "printed",
+    "highlighted": false
+   },
+   "last_name": {
+    "value": "פרידמן",
+    "source": "printed",
+    "highlighted": false
+   },
+   "id_numbers": [
+    {
+     "value": "000000059",
+     "source": "printed",
+     "highlighted": true
+    }
+   ],
+   "central_numbers": [
+    {
+     "value": "450105",
+     "source": "printed",
+     "highlighted": false
+    }
+   ],
+   "received_date": {
+    "value": "15/06/2026",
+    "source": "printed",
+    "highlighted": false
+   },
+   "stamp_date": {
+    "value": "15/06/2026",
+    "source": "stamp",
+    "highlighted": false
+   },
+   "sender": {
+    "value": "כללית",
+    "source": "printed",
+    "highlighted": true
+   },
+   "other_senders": [],
+   "commitment_numbers": [
+    {
+     "value": "720000019",
+     "source": "printed",
+     "highlighted": true
+    }
+   ]
+  },
+  "corrected_sender": null
+ },
+ {
+  "image": "demo-06.png",
+  "barcodes": [
+   "450106",
+   "730000017"
+  ],
+  "raw": {
+   "template": "demo_commitment",
+   "first_name": {
+    "value": "מיכל",
+    "source": "handwritten",
+    "highlighted": false
+   },
+   "last_name": {
+    "value": "לוי",
+    "source": "handwritten",
+    "highlighted": false
+   },
+   "id_numbers": [
+    {
+     "value": "000000067",
+     "source": "printed",
+     "highlighted": true
+    }
+   ],
+   "central_numbers": [
+    {
+     "value": "450106",
+     "source": "printed",
+     "highlighted": false
+    }
+   ],
+   "received_date": {
+    "value": "16/06/2026",
+    "source": "printed",
+    "highlighted": false
+   },
+   "stamp_date": {
+    "value": "16/06/2026",
+    "source": "stamp",
+    "highlighted": false
+   },
+   "sender": {
+    "value": "מכבי",
+    "source": "printed",
+    "highlighted": true
+   },
+   "other_senders": [],
+   "commitment_numbers": [
+    {
+     "value": "730000017",
+     "source": "printed",
+     "highlighted": true
+    }
+   ]
+  },
+  "corrected_sender": null
+ },
+ {
+  "image": "demo-07.png",
+  "barcodes": [
+   "450107",
+   "740000015"
+  ],
+  "raw": {
+   "template": "demo_commitment",
+   "first_name": {
+    "value": "נועם",
+    "source": "printed",
+    "highlighted": false
+   },
+   "last_name": {
+    "value": "ביטון",
+    "source": "printed",
+    "highlighted": false
+   },
+   "id_numbers": [
+    {
+     "value": "000000071",
+     "source": "printed",
+     "highlighted": true
+    }
+   ],
+   "central_numbers": [
+    {
+     "value": "450107",
+     "source": "printed",
+     "highlighted": false
+    }
+   ],
+   "received_date": {
+    "value": "17/06/2026",
+    "source": "printed",
+    "highlighted": false
+   },
+   "stamp_date": {
+    "value": "17/06/2026",
+    "source": "stamp",
+    "highlighted": false
+   },
+   "sender": {
+    "value": "לאומית",
+    "source": "printed",
+    "highlighted": true
+   },
+   "other_senders": [],
+   "commitment_numbers": [
+    {
+     "value": "740000015",
+     "source": "printed",
+     "highlighted": true
+    }
+   ]
+  },
+  "corrected_sender": null
+ },
+ {
+  "image": "demo-08.png",
+  "barcodes": [
+   "450108",
+   "720000027"
+  ],
+  "raw": {
+   "template": "demo_commitment",
+   "first_name": {
+    "value": "תמר",
+    "source": "printed",
+    "highlighted": false
+   },
+   "last_name": {
+    "value": "גבאי",
+    "source": "printed",
+    "highlighted": false
+   },
+   "id_numbers": [
+    {
+     "value": "000000083",
+     "source": "printed",
+     "highlighted": true
+    }
+   ],
+   "central_numbers": [
+    {
+     "value": "450108",
+     "source": "printed",
+     "highlighted": false
+    }
+   ],
+   "received_date": {
+    "value": "18/06/2026",
+    "source": "printed",
+    "highlighted": false
+   },
+   "stamp_date": {
+    "value": "18/06/2026",
+    "source": "stamp",
+    "highlighted": false
+   },
+   "sender": {
+    "value": "כללית",
+    "source": "printed",
+    "highlighted": true
+   },
+   "other_senders": [],
+   "commitment_numbers": [
+    {
+     "value": "720000027",
+     "source": "printed",
+     "highlighted": false
+    },
+    {
+     "value": "720000035",
+     "source": "printed",
+     "highlighted": false
+    }
+   ]
+  },
+  "corrected_sender": null
+ }
+]

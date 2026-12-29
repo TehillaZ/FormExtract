@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import uuid
+from collections.abc import Iterator
 from contextlib import asynccontextmanager
 from datetime import date, datetime
 from typing import Annotated, Any, Literal
@@ -12,7 +13,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
-from app.auth import Login, Me, current_role, end_session, require_developer, role_for_password, start_session
+from app.auth import (
+    Login, Me, Role, current_role, demo_visit, end_session, forbid_demo, require_developer, role_for_password, start_demo_session,
+    start_session,
+)
 from app.api.schemas import ActivePage, ApproveCleanResult, CorrectionGroup, DocumentStatus, EvaluationOverview, PageStatus
 from app.db import repo
 from app.db.models import Document, Page
@@ -20,6 +24,7 @@ from app.db.session import get_session, init_db, is_initialized
 from app.evaluation import EvaluationStore
 from app.pipeline.process import process_document, process_page
 from app.schemas import CommitmentRecord
+from app.services.demo import visit_session
 from app.services.documents import UploadRejected, register_upload
 from app.services.export import to_csv, to_xlsx
 from app.storage import get_storage
@@ -39,7 +44,22 @@ app.state.providers = None   # tests inject fake vision providers here
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
                    allow_methods=["*"], allow_headers=["*"], expose_headers=["X-Total-Count", "Content-Disposition"])
 
-DB = Annotated[Session, Depends(get_session)]
+
+def request_db(role: Annotated[Role, Depends(current_role)], visit_id: Annotated[str | None, Depends(demo_visit)],
+               ) -> Iterator[Session]:
+    """The database this person works in: a demo visitor has a private one, everybody else shares the real one."""
+    if role != "demo":
+        yield from get_session()
+        return
+    try:
+        db = visit_session(visit_id or "")
+    except KeyError:   # it was dropped just now
+        raise HTTPException(401, "יש להתחבר") from None
+    with db:
+        yield db
+
+
+DB = Annotated[Session, Depends(request_db)]
 
 protected = APIRouter(dependencies=[Depends(current_role)])   # every route but /health and /auth/*: logged in
 
@@ -71,7 +91,7 @@ class RecordFilters:
 
 # ---- documents ----------------------------------------------------------------------------------
 
-@protected.post("/documents", response_model=list[DocumentStatus], status_code=202)
+@protected.post("/documents", response_model=list[DocumentStatus], status_code=202, dependencies=[Depends(forbid_demo)])
 async def upload(files: Annotated[list[UploadFile], File()], background: BackgroundTasks, db: DB):
     """Upload one or several files (PDF, JPG, PNG, HEIC). Returns at once; processing runs in the background."""
     storage, out = get_storage(), []
@@ -105,7 +125,7 @@ def active_pages(db: DB):
                        status=p.status, error=p.error) for p, name in rows]
 
 
-@protected.post("/pages/{page_id}/reprocess", response_model=PageStatus, status_code=202)
+@protected.post("/pages/{page_id}/reprocess", response_model=PageStatus, status_code=202, dependencies=[Depends(forbid_demo)])
 def reprocess(page_id: uuid.UUID, background: BackgroundTasks, db: DB):
     """Retry a page that failed (a crash or a rate limit). A page that already produced a record is refused:
     its saved model answer must stay what the record's corrections were made against."""
@@ -235,9 +255,16 @@ def login(body: Login, response: Response):
     return Me(role=role)
 
 
+@app.post("/auth/demo", response_model=Me)
+def demo_login(response: Response):
+    """Enter without a password, into a private copy of the made-up demo forms."""
+    start_demo_session(response)
+    return Me(role="demo")
+
+
 @app.post("/auth/logout", status_code=204)
-def logout(response: Response):
-    end_session(response)
+def logout(response: Response, visit_id: Annotated[str | None, Depends(demo_visit)]):
+    end_session(response, visit_id)
 
 
 @app.get("/auth/me", response_model=Me)
